@@ -1,0 +1,60 @@
+.project-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 5px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.project-button > span { position: relative; }
+
+.project-button::after,
+.project-button > span::before {
+  position: absolute;
+  width: 0;
+  transition: width 300ms ease-out;
+}
+.project-button::after {
+  content: '';
+  left: 0;
+  /* Keep the 7px offset from the label inside the existing card spacing. */
+  bottom: -2px;
+  height: 2px;
+  background: var(--accent);
+}
+.project-button > span::before {
+  content: attr(data-label);
+  inset: 0;
+  overflow: hidden;
+  color: var(--accent);
+}
+.project-button > svg {
+  transition: transform 200ms ease 200ms, color 200ms ease 200ms;
+}
+.project-button:is(:focus-visible, :active)::after,
+.project-button:is(:focus-visible, :active) > span::before {
+  width: 100%;
+}
+.project-button:is(:focus-visible, :active) > svg {
+  transform: translateX(4px);
+  color: var(--accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .project-button:hover::after,
+  .project-button:hover > span::before { width: 100%; }
+  .project-button:hover > svg {
+    transform: translateX(4px);
+    color: var(--accent);
+  }
+}
+@media (pointer: coarse) {
+  .project-button { min-height: 44px; margin-block: -4px; }
+  .project-button::after { bottom: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-button > svg { transition-delay: 0s; }
+}

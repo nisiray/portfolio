@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["src", "scripts/prepared.ts", "scripts/release-*.ts", "vite.release.config.ts"]
+}

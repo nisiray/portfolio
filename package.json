@@ -1,0 +1,34 @@
+{
+  "name": "nisira-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "tsc --noEmit --project tsconfig.release.json && vite build --config vite.release.config.ts",
+    "preview": "vite preview --config vite.release.config.ts",
+    "typecheck": "tsc --noEmit --project tsconfig.release.json",
+    "lint": "eslint src vite.release.config.ts scripts"
+  },
+  "dependencies": {
+    "ogl": "1.0.11",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "24.x",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "lighthouse": "13.8.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.75.0",
+    "vite": "8.4.2"
+  }
+}

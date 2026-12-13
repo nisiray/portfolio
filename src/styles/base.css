@@ -1,0 +1,73 @@
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: var(--regular) 1rem/var(--leading-copy) var(--font);
+  text-rendering: geometricPrecision;
+  font-synthesis: none;
+  font-optical-sizing: none;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, p { margin: 0; }
+img, svg { display: block; max-width: 100%; }
+img { object-fit: contain; }
+.portrait img { height: auto; }
+button, input, textarea, select { font: inherit; color: inherit; }
+a { color: var(--accent); }
+button:enabled { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+}
+
+.container {
+  width: min(var(--container), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+a { text-decoration: none; }
+button, .actions a {
+  display: inline-grid;
+  place-items: center;
+  padding: 12px 20px;
+  background: var(--accent);
+  border: 0;
+  border-radius: var(--control-radius);
+  color: var(--surface);
+  font-size: var(--action-size);
+  line-height: round(1.45em, 1px);
+  font-weight: var(--semibold);
+}
+html:has(dialog:modal) { overflow: hidden; }
+dialog.notice {
+  animation: notice-in var(--notice-open);
+  width: var(--notice-width);
+  max-width: calc(100% - 24px);
+  border: 3px solid var(--accent);
+  border-radius: 12px;
+  background: var(--page);
+  padding: 24px 21px;
+  box-shadow: var(--notice-shadow);
+  text-align: center;
+  color: var(--case-copy);
+  font-size: var(--notice-body-size);
+}
+@keyframes notice-in { from { opacity: 0; } to { opacity: 1; } }
+dialog::backdrop { background: transparent; }
+.notice h2 { font-size: var(--notice-title-size); color: var(--case-ink); font-weight: var(--semibold); }
+.notice p { margin-block: 14px; }
+.notice button { width: 100%; }
+.section-heading { margin-bottom: var(--space-32); }
+.section-heading h2 {
+  font-size: var(--section-size);
+  line-height: round(1.15em, 1px);
+  font-weight: var(--medium);
+  letter-spacing: var(--tracking-heading);
+}
+.section-heading p {
+  color: var(--muted);
+  font-size: var(--subtitle-size);
+  line-height: round(1.45em, 1px);
+  margin-top: 8px;
+}

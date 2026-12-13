@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300" viewBox="0 0 200 300" role="img" aria-label="Figma logo">
+  <path fill="#FF3737" d="M50 0H100V100H50A50 50 0 0 1 50 0Z"/>
+  <path fill="#FF7237" d="M100 0H150A50 50 0 0 1 150 100H100Z"/>
+  <path fill="#874FFF" d="M50 100H100V200H50A50 50 0 0 1 50 100Z"/>
+  <circle fill="#00B6FF" cx="150" cy="150" r="50"/>
+  <path fill="#24CB71" d="M50 200H100V250A50 50 0 1 1 50 200Z"/>
+</svg>

@@ -1,0 +1,129 @@
+.masthead, .masthead nav, .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.masthead {
+  justify-content: flex-end;
+  min-height: var(--nav-height);
+  padding-block: 12px;
+}
+.masthead nav {
+  gap: var(--nav-gap);
+  color: var(--ink);
+  font-size: var(--nav-size);
+  font-weight: var(--semibold);
+  line-height: round(1.45em, 1px);
+  letter-spacing: normal;
+}
+.masthead nav a {
+  position: relative;
+  color: inherit;
+  padding-block: 12px;
+  border-radius: var(--control-radius);
+  transition: color 300ms ease-in-out, transform 300ms ease-in-out;
+}
+.masthead nav a::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 7px;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: center;
+  transform: scaleX(0);
+  transition: transform 300ms ease-in-out;
+}
+.masthead nav a:focus-visible {
+  color: var(--accent);
+  transform: scale(1.08);
+}
+.masthead nav a:focus-visible::after { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) {
+  .masthead nav a:hover {
+    color: var(--accent);
+    transform: scale(1.08);
+  }
+  .masthead nav a:hover::after { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .masthead nav a:is(:hover, :focus-visible) { transform: none; }
+}
+.hero {
+  display: grid;
+  align-items: center;
+  gap: var(--hero-gap);
+  padding-block: var(--hero-top) var(--hero-bottom);
+}
+.intro { display: grid; gap: var(--hero-copy-gap); }
+.greeting {
+  color: var(--accent);
+  font-size: var(--greeting-size);
+  font-weight: var(--semibold);
+  line-height: round(1.45em, 1px);
+}
+.hero-name, h1 {
+  white-space: pre-line;
+  font-size: var(--name-size);
+  font-weight: var(--semibold);
+  line-height: round(1.08em, 1px);
+  letter-spacing: var(--tracking-name);
+}
+.specialization {
+  color: var(--accent);
+  font-size: var(--specialization-size);
+  font-weight: var(--medium);
+  line-height: round(1.2em, 1px);
+  letter-spacing: var(--tracking-tight);
+}
+.biography {
+  font-size: var(--bio-size);
+  line-height: round(calc(var(--bio-leading) * 1em), 1px);
+  color: var(--muted);
+  letter-spacing: var(--tracking-tight);
+}
+.actions { align-items: start; gap: 12px; }
+.actions a, .actions button { min-width: var(--view-width); }
+.actions .download {
+  background: var(--recess);
+  color: var(--brand-dark);
+  min-width: var(--download-width);
+}
+.portrait {
+  width: min(100%, var(--portrait-width));
+  justify-self: center;
+  padding: 12px;
+  border-radius: var(--panel-radius);
+  background: var(--recess);
+}
+.portrait > div { position: relative; overflow: hidden; border-radius: var(--control-radius); aspect-ratio: 1; }
+.portrait img { width: 100%; }
+@media (min-width: 1024px) {
+  .masthead nav a:nth-child(1) { min-width: 49px; }
+  .masthead nav a:nth-child(2) { min-width: 76px; }
+  .masthead nav a:nth-child(3) { min-width: 107px; }
+  .hero { grid-template-columns: 680fr 376fr; }
+  .portrait img, .portrait .portrait-veil {
+    max-width: none;
+    width: calc(100% * 419 / 352);
+    transform: translate(calc(-100% * 34 / 419), calc(-100% * 20.5 / 419));
+  }
+}
+@media (width < 1024px) {
+  .biography-desktop { display: none; }
+  .biography { letter-spacing: normal; }
+  .actions { min-height: 48px; }
+  .intro, .hero { grid-template-columns: minmax(0, 1fr); }
+  .portrait > div { aspect-ratio: 318 / 300; }
+  .portrait img { height: 100%; }
+  nav a:first-child { padding-inline: 4px; margin-inline: -4px; }
+  .masthead nav a:first-child::after { inset-inline: 4px; }
+  .masthead nav a:nth-child(2) { min-width: 56px; }
+  .masthead nav a:last-child { min-width: 79px; }
+}
+@media (768px <= width < 1024px) {
+  .hero { grid-template-columns: minmax(0, 1fr) min(36vw, var(--portrait-width)); }
+}
+@media (min-width: 1024px) {
+  .biography-mobile { display: none; }
+}

@@ -1,0 +1,325 @@
+.details, .viewer {
+  --safe-x: max(12px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --safe-y: max(12px, env(safe-area-inset-top), env(safe-area-inset-bottom));
+  margin: auto;
+  max-width: calc(100% - 2 * var(--safe-x));
+  max-height: calc(100dvh - 2 * var(--safe-y));
+  padding: 0;
+  border: var(--overlay-stroke) solid var(--accent);
+  border-radius: 14px;
+  color: var(--case-ink);
+  background: var(--page);
+  overflow: hidden;
+}
+.viewer[open] { animation: notice-in var(--case-open); }
+.details {
+  --inside: calc(var(--overlay-inset) - var(--overlay-stroke));
+  width: min(100%, 680px);
+  height: var(--overlay-height);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .details[open] { transition: opacity var(--case-open), transform var(--case-open); }
+  @starting-style {
+    .details[open] { opacity: 0; transform: scale(.98); }
+  }
+  .details[data-closing] {
+    transition-duration: 150ms;
+    opacity: 0;
+    transform: scale(.98);
+    pointer-events: none;
+  }
+}
+.case-scroll {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: var(--inside);
+  display: flex;
+  flex-direction: column;
+  gap: var(--overlay-gap);
+}
+.case-scroll > * { flex: none; }
+.details header, .case-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#detail-label {
+  font-size: var(--detail-label-size);
+  font-weight: var(--semibold);
+  color: var(--case-copy);
+  line-height: var(--leading-control);
+}
+/*!
+Close icon reference https://codepen.io/brissmyr/pen/nLmreZ
+MIT License, Copyright (c) brissmyr
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+
+.details .case-close {
+  width: 44px;
+  height: 44px;
+  margin-block: calc((var(--close-height) - 44px) / 2);
+  flex: none;
+  padding: 0;
+  color: var(--case-ink);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.case-close::before, .case-close::after {
+  content: '';
+  grid-area: 1 / 1;
+  width: 2px;
+  height: 22px;
+  background: currentColor;
+  transform: rotate(45deg);
+  opacity: .7;
+  transition: opacity .15s;
+}
+.case-close::after { transform: rotate(-45deg); }
+.case-close:focus-visible::before, .case-close:focus-visible::after { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .case-close:hover::before, .case-close:hover::after { opacity: 1; }
+}
+
+.slide-surface { position: relative; min-height: 0; min-width: 0; }
+.slide-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border-radius: 50%;
+  color: var(--case-ink);
+  transition: opacity .15s;
+}
+.slide-arrow.previous { left: 0; }
+.slide-arrow.next { right: 0; }
+.slide-arrow::before, .slide-arrow::after { content: ''; grid-area: 1 / 1; }
+.slide-arrow::before {
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 91%);
+  border: 1px solid rgb(23 27 29 / 25%);
+}
+.slide-arrow::after {
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateX(-2px) rotate(-45deg);
+}
+.previous.slide-arrow::after { transform: translateX(2px) rotate(135deg); }
+.slide-arrow:focus-visible { outline-offset: -5px; }
+@media (hover: hover) {
+  .slide-surface:not(:hover, :focus-within) .slide-arrow { opacity: .68; }
+}
+.gallery, .gallery-stage { display: grid; grid-template-columns: minmax(0,1fr); }
+.gallery { gap: var(--gallery-gap); }
+.gallery-stage { gap: 6px; }
+.gallery-frame {
+  aspect-ratio: 334 / 188;
+  width: 100%;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.gallery-main {
+  width: 100%;
+  padding: 0;
+  display: block;
+  background: transparent;
+  border-radius: var(--panel-radius);
+  cursor: zoom-in;
+}
+.rail img, .inspection img { width: 100%; height: 100%; }
+.gallery-main img {
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+@keyframes slide-in { from { opacity: .84; } }
+.gallery-stage img.swapped { animation: slide-in var(--gallery-swap); }
+.gallery-stage > p {
+  text-align: right;
+  color: var(--gallery-muted);
+  font-size: var(--meta-size);
+  font-weight: var(--medium);
+  line-height: 17px;
+}
+.rail {
+  display: flex;
+  gap: 6px;
+  position: relative;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.rail button {
+  flex: none;
+  padding: 0;
+  width: var(--tile-width);
+  height: var(--tile-height);
+  background: transparent;
+  color: var(--ink);
+}
+.rail button > span {
+  width: var(--tile-width);
+  height: var(--tile-height);
+  padding: 2px;
+  border-radius: var(--tile-radius);
+  border: 1px solid var(--thumb-line);
+  background: white;
+  font-size: 10px;
+  overflow: hidden;
+}
+.rail img { border-radius: 4px; }
+.rail [aria-pressed=true] span { background: var(--accent); border-color: var(--accent); color: white; }
+.rail button:focus-visible { outline-offset: -3px; outline-color: var(--brand-dark); }
+.rail button:focus-visible span { outline: 2px solid white; outline-offset: -5px; }
+.identity { display: grid; gap: 9px; color: var(--case-copy); }
+.case-title { align-items: start; }
+.case-title h3 {
+  color: var(--case-ink);
+  font-weight: var(--semibold);
+  font-size: var(--case-title-size);
+  line-height: var(--leading-title);
+  min-width: 0;
+}
+.repository {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0;
+  width: var(--repository-width);
+  min-height: 44px;
+  border-radius: var(--tile-radius);
+  background: var(--repository);
+  color: white;
+  font-size: 13px;
+  font-weight: var(--semibold);
+}
+.repository span { display: none; }
+.repository img { width: 20px; height: 20px; }
+.identity > p { font-size: var(--case-category-size); font-weight: var(--medium); }
+.identity .technologies { margin: 0; min-height: 0; gap: 10px; }
+.identity .logo { width: 26px; height: 26px; }
+.identity .technologies [data-method] {
+  font-size: var(--chip-size);
+  font-weight: var(--medium);
+  padding: 5px 6px;
+  min-height: 0;
+  border-radius: 5px;
+  line-height: 1.2;
+}
+.identity [data-method="ERD"], .identity [data-method="vibe-coded"] { color: var(--brand-dark); }
+.case-scroll h4 {
+  margin: 0;
+  line-height: 26px;
+  color: var(--accent);
+  font-size: var(--case-heading-size);
+  font-weight: var(--semibold);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--case-line);
+}
+.about p {
+  margin-top: 10px;
+  white-space: pre-line;
+  font-size: var(--case-copy-size);
+  color: var(--case-copy);
+  line-height: round(1.45em, 1px);
+}
+.highlights {
+  display: grid;
+  gap: 9px;
+  padding: 0;
+  margin: 10px 0 0;
+  list-style: none;
+  font-size: var(--highlight-size);
+}
+.highlights li { display: grid; grid-template-columns: 15px 1fr; gap: 8px; }
+.highlights li > :first-child { color: var(--accent); font-weight: var(--semibold); }
+.viewer[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: 100%;
+  height: 100dvh;
+  padding: 12px;
+  gap: 12px;
+}
+.inspection { height: 100%; overflow: auto; overscroll-behavior: contain; }
+.inspection.zoom img { max-width: none; width: auto; min-width: 200%; height: auto; }
+@media (width < 1024px) {
+  .identity .technologies .logo-target {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+  }
+  .identity .logo-target::before { content: ''; position: absolute; inset: -4px; }
+}
+@media (min-width: 1024px) {
+  .details { width: var(--overlay-width); }
+  .gallery { grid-template-columns: minmax(0, 720fr) minmax(132px,248fr); }
+  .gallery-frame { aspect-ratio: 720 / 365; }
+  .gallery-stage { gap: 8px; }
+  .rail {
+    flex-direction: column;
+    gap: 5px;
+    overflow: hidden auto;
+    height: min(var(--rail-height), 55dvh);
+    align-items: center;
+    width: 136px;
+    justify-self: center;
+    margin-right: 24px;
+    overscroll-behavior-y: contain;
+  }
+  .rail button {
+    flex: 0 1 var(--tile-height);
+    min-height: 44px;
+    width: auto;
+    aspect-ratio: 116 / 64;
+    display: block;
+  }
+  .rail button > span { display: block; width: 100%; height: 100%; }
+  .repository { min-height: 42px; }
+  .repository span { display: inline; }
+  .repository img { width: 18px; height: 18px; }
+  .identity { gap: 10px; }
+  .identity .technologies { gap: 14px; }
+  .identity .logo { width: 32px; height: 32px; }
+  [data-case="ticket-master"] .identity .logo, .identity [data-mark="quarto"] { width: 30px; height: 30px; }
+  .identity .technologies [data-method] { padding-inline: 9px; }
+  .highlights { grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+  .highlights li > :first-child { font-size: 16px; }
+  [data-case="career-salary"] .about p { line-height: var(--career-leading); }
+  [data-case="smartphone-ratings"] .about p { line-height: var(--smartphone-leading); }
+  [data-case="customer-intelligence"] .about p { line-height: var(--customer-leading); }
+  [data-case="investment-portfolio"] .about span { line-height: var(--investment-middle-leading); }
+  [data-case="digital-development"] .about p { line-height: var(--econometrics-leading); }
+  [data-case="fitlife-gym"] .about p { line-height: var(--fitlife-leading); }
+}

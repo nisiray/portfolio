@@ -1,0 +1,2 @@
+# Keep exact approved bytes when checking out the release on Linux or Windows.
+release-input/** -text

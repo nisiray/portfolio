@@ -1,0 +1,42 @@
+# Local evidence, rights-pending assets and private records
+/Assets/
+/Design References/
+/Project Information/
+/production-ready/
+/review-only/
+/release-input/
+/ui-components/
+/*.md
+!/AGENTS.md
+!/README.md
+!/DEPLOYMENT.md
+/*.local.ts
+/public/
+*.zip
+*.pdf
+*.7z
+*.bak
+*.tmp
+*.log
+.env*
+*.local
+*.pem
+*.key
+*.pfx
+.npmrc
+node_modules/
+dist/
+coverage/
+.cache/
+.vite/
+*.tsbuildinfo
+test-results/
+playwright-report/
+blob-report/
+.lighthouseci/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+/.private-preview/
+/verification/

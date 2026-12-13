@@ -1,0 +1,53 @@
+/* Use independent translate and transform values so a card can lift during entry. */
+@keyframes arrive {
+  from { translate: 0 var(--entry-distance, 8px); opacity: var(--entry-opacity, .84); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { scroll-behavior: smooth; }
+  .intro > :is(.greeting, .specialization, .actions), .portrait {
+    animation: arrive 380ms ease-out;
+  }
+  .arriving {
+    --entry-distance: 12px;
+    --entry-opacity: 0;
+    animation: arrive 500ms ease-out backwards;
+  }
+  @media (min-width: 768px) {
+    .skill-card.arriving:nth-child(even) { animation-delay: 70ms; }
+  }
+  @media (640px <= width < 1024px) {
+    .project-card.arriving:nth-child(even) { animation-delay: 70ms; }
+  }
+  @media (min-width: 1024px) {
+    .project-card.arriving:nth-child(3n + 2) { animation-delay: 70ms; }
+    .project-card.arriving:nth-child(3n) { animation-delay: 140ms; }
+  }
+  @media (pointer: coarse) {
+    .actions { --entry-distance: 0px; }
+  }
+
+  .actions a, .send, .logos .logo, .channels .logo {
+    transition: transform 200ms ease-out, background-color 200ms ease-out;
+  }
+  .actions a:focus-visible, .send:focus-visible { transform: scale(1.02); }
+  .channels a:focus-visible .logo { transform: scale(1.07); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .actions a:hover, .send:enabled:hover { transform: scale(1.02); }
+    .logos .logo:hover, .channels a:hover .logo { transform: scale(1.07); }
+    .project-card { transition: transform 250ms ease-out, box-shadow 250ms ease-out; }
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgb(23 45 41 / 8%);
+    }
+  }
+  .actions a:active, .send:enabled:active { transform: scale(.99); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .actions a:first-child:hover, .send:enabled:hover {
+    background: color-mix(in srgb, var(--accent) 85%, var(--brand-dark));
+  }
+  .actions .download:hover { background: var(--mint); }
+}

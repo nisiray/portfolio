@@ -1,0 +1,15 @@
+[data-method] {
+  background: var(--technology-tint, var(--mint));
+  border-radius: var(--panel-radius);
+  padding: 4px 7px;
+  display: inline-grid;
+  align-items: center;
+  min-height: 32px;
+}
+
+[data-method="Boruta"] { --technology-tint: #eee5fc; }
+[data-method="Econometrics"] { --technology-tint: #fbe5ee; }
+[data-method="WACC"] { --technology-tint: #e2efff; }
+[data-method="ROIC"] { --technology-tint: #ddf4e9; }
+[data-method="EVA"] { --technology-tint: #ffeace; }
+[data-method="Financial Ratios"] { --technology-tint: #eee7ff; }

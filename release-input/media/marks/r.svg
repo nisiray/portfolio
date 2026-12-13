@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 561" role="img" aria-label="R programming language logo">
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#c5c7c9"/><stop offset="1" stop-color="#929397"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#276dc3"/><stop offset="1" stop-color="#165caa"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#silver)" fill-rule="evenodd" d="M362 0C162 0 0 109 0 243s162 243 362 243 362-109 362-243S562 0 362 0ZM414 103c149 0 260 70 260 161S563 425 414 425 144 353 144 264s121-161 270-161Z"/>
+  <path fill="url(#blue)" fill-rule="evenodd" d="M297 152H536C608 152 659 190 659 254C659 316 620 364 557 378C585 387 598 402 612 423L697 560H554L485 436C470 411 451 400 423 400V560H297V152ZM423 243V310H490C514 310 530 297 530 276S514 243 490 243H423Z"/>
+</svg>

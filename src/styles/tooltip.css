@@ -1,0 +1,19 @@
+.logo-target { display: inline-grid; place-items: center; }
+.logo-target [role="tooltip"] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  border-inline: 0;
+  overflow: visible;
+  z-index: 10;
+  padding-block: 6px;
+  max-width: calc(100vw - 16px);
+  width: max-content;
+  background: var(--brand-dark);
+  background-clip: padding-box;
+  border-block: 5px solid transparent;
+  padding-inline: 9px;
+  border-radius: 5px / 10px;
+  color: var(--surface);
+  font: var(--medium) 12px/1.4 var(--font);
+}

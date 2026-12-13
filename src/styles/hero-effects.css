@@ -1,0 +1,83 @@
+.hero-band { position: relative; isolation: isolate; }
+.hero-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
+}
+.hero-name, .specialization, .actions a { position: relative; }
+.flap-lines, .typed-line {
+  position: absolute;
+  inset: 0;
+  user-select: none;
+  pointer-events: none;
+}
+.hero-name:has(.flap-lines) h1,
+.specialization:has(.text-type) > span:first-child { opacity: 0; }
+.flap-lines .split-flap-text {
+  display: flex;
+  height: 50%;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.flap-lines .split-flap-text__tile {
+  width: auto;
+  height: 100%;
+  mask: none;
+  overflow: visible;
+}
+.flap-lines .split-flap-text .split-flap-text__tile::before {
+  content: attr(data-glyph);
+  display: block;
+  background: none;
+  box-shadow: none;
+  position: static;
+  visibility: hidden;
+  height: auto;
+  width: auto;
+}
+.flap-lines .split-flap-text .split-flap-text__tile[data-pending]::before {
+  visibility: visible;
+  opacity: .24;
+}
+.flap-lines :is(.split-flap-text__half, .split-flap-text__flap) {
+  overflow: visible;
+  clip-path: inset(0 -0.08em);
+}
+.typed-line .text-type {
+  display: block;
+  white-space: normal;
+}
+.action-light, .portrait-veil {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+.action-light[data-active] { opacity: 1; }
+.portrait-veil[data-active]:has(canvas[data-ready]) { opacity: .44; }
+.actions .action-light, .actions .star-border {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  padding: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.portrait-veil {
+  position: absolute;
+  top: 0;
+  left: 0;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+@media (width < 1024px) {
+  .portrait-veil { height: 100%; left: 50%; transform: translateX(-50%); }
+}
+.actions .star-border {
+  animation: border-in 160ms ease-out;
+}
+@keyframes border-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-sky, .flap-lines, .typed-line, .portrait-veil, .actions .star-border { display: none; }
+  .hero-name:has(.flap-lines) h1, .specialization:has(.text-type) > span:first-child { opacity: 1; }
+}

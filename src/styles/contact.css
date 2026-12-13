@@ -1,0 +1,73 @@
+#contact, footer {
+  background: var(--mint);
+  color: var(--contact-copy);
+}
+#contact { padding-top: var(--section-padding); }
+.contact-row { display: grid; gap: var(--contact-gap); align-items: start; }
+.contact-info { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; min-width: 0; }
+.contact-info h2 {
+  font-size: var(--contact-size);
+  font-weight: var(--medium);
+  letter-spacing: var(--tracking-heading);
+  color: var(--brand-dark);
+  line-height: round(1.15em, 1px);
+}
+.contact-info > p {
+  font-size: var(--contact-copy-size);
+  letter-spacing: var(--tracking-tight);
+  line-height: round(calc(var(--contact-leading) * 1em), 1px);
+}
+.channels {
+  display: flex;
+  gap: 12px;
+  /* Offset 5px of target space and the LinkedIn SVG's 2/16 inset at 38px. */
+  margin-inline-start: -9.75px;
+}
+.channels .logo-target { width: 48px; height: 44px; }
+form { display: grid; gap: var(--space-16); min-width: 0; }
+input, textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--field-height);
+  border: 1px solid var(--field-line);
+  padding: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--panel-radius);
+  font-size: var(--field-size);
+  line-height: round(1.4em, 1px);
+}
+textarea { resize: vertical; min-height: var(--message-height); }
+::placeholder { color: var(--placeholder); opacity: 1; }
+.send {
+  min-height: var(--submit-height);
+  font-size: var(--field-size);
+  line-height: var(--leading-control);
+  border-radius: var(--submit-radius);
+}
+footer {
+  text-align: center;
+  padding: 32px var(--gutter) 16px;
+  font-size: var(--meta-size);
+  line-height: round(1.45em, 1px);
+}
+@media (min-width: 1024px) {
+  .contact-info > p { width: calc(100% + 1px); }
+  .contact-row { grid-template-columns: 521fr 543fr; }
+}
+@media (width < 1024px) {
+  .contact-info { gap: 16px; }
+  .contact-info > p { letter-spacing: normal; }
+  .contact-row, form { grid-template-columns: minmax(0, 1fr); }
+}
+@media (768px <= width < 1024px) {
+  .contact-row { grid-template-columns: 1fr 1fr; }
+}
+.field { min-width: 0; }
+.field :is(input, textarea) { display: block; }
+.field [aria-invalid=true] { border-color: var(--error); }
+.field [role=alert] { margin-top: 4px; font-size: 14px; }
+.field [role=alert], .contact-row .submission-error { color: var(--error); }
+.contact-row [role=status]:empty { display: none; }
+.form-disclosure { font-size: var(--meta-size); line-height: round(1.4em, 1px); }
+.send:disabled { cursor: progress; }

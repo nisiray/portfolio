@@ -1,8 +1,13 @@
 import { createHash } from 'node:crypto'
+import { portrait } from '../src/data/media.ts'
+import { projectOrder, projects } from '../src/data/projects.ts'
 import { site } from '../src/data/site.ts'
 
+const verification = '<meta name="google-site-verification" content="NA_KC4lS56K9XUk23ldNO8gV643vwX8tN0ZSJhW5b-c" />'
+const fullName = 'Nisira Yevin Koswatta'
+const siteName = 'Nisira Yevin'
 const title = 'Nisira Yevin | Portfolio'
-const description = 'Explore my projects, technical expertise and experience in business analytics, finance and technology.'
+const description = 'Portfolio of Nisira Yevin Koswatta, a Business Science undergraduate at the University of Moratuwa. Explore projects in business analytics and quantitative finance.'
 
 const attribute = (value: string) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;')
 
@@ -20,14 +25,39 @@ export function faviconPath(bytes: Buffer) {
   return '/favicon.svg?v=' + createHash('sha256').update(bytes).digest('hex').slice(0, 12)
 }
 
-export function releaseMetadata(html: string, origin: string, sharingImage: boolean, favicon: Buffer | undefined) {
+// Give visitors without JavaScript the same introduction and project summaries.
+function textPortfolio() {
+  const entries = projectOrder.map(id => {
+    const { title, summary, repository } = projects[id]
+    const label = repository ? `<a href="${attribute(repository)}">${attribute(title)}</a>` : attribute(title)
+    return `<li><h3>${label}</h3><p>${attribute(summary)}</p></li>`
+  })
+  return `<noscript><main class="container">
+      <h1>${fullName}</h1>
+      <p>${attribute(site.hero.mobile.split('\n')[0]!)}</p>
+      <h2>${attribute(site.projects.title)}</h2>
+      <ul>${entries.join('\n')}</ul>
+    </main></noscript>`
+}
+
+export function releaseMetadata(html: string, origin: string, sharingImage: boolean, favicon: Buffer | undefined,
+  channels: { linkedin?: string; github?: string }) {
   const icon = favicon ? faviconPath(favicon) : 'data:,'
   const home = origin + '/'
-  const person = { '@context': 'https://schema.org', '@type': 'Person', name: site.hero.name.replace('\n', ' '),
-    url: home, affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Moratuwa' },
+  const displayName = site.hero.name.replace('\n', ' ')
+  const person = { '@type': 'Person', '@id': home + '#person', name: fullName, alternateName: [displayName, siteName],
+    url: home, image: origin + portrait.src, sameAs: [channels.linkedin, channels.github].filter(Boolean),
+    affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Moratuwa' },
     knowsAbout: ['Business Analytics', 'Quantitative Finance'] }
+  const website = { '@type': 'WebSite', '@id': home + '#website', name: siteName, url: home,
+    publisher: { '@id': person['@id'] } }
+  const profile = { '@type': 'ProfilePage', '@id': home + '#profile', name: displayName + ' Portfolio',
+    url: home, description, isPartOf: { '@id': website['@id'] }, mainEntity: { '@id': person['@id'] } }
+  const schema = { '@context': 'https://schema.org', '@graph': [person, website, profile] }
   const meta = [
     `<link rel="canonical" href="${attribute(home)}">`,
+    verification,
+    `<meta name="author" content="${fullName}">`,
     '<link rel="license" title="Third-party notices" type="text/plain" href="/credits.txt">',
     '<meta property="og:type" content="website">',
     `<meta property="og:url" content="${attribute(home)}">`,
@@ -36,7 +66,7 @@ export function releaseMetadata(html: string, origin: string, sharingImage: bool
     `<meta name="twitter:title" content="${attribute(title)}">`,
     `<meta name="twitter:description" content="${attribute(description)}">`,
     `<meta name="twitter:card" content="${sharingImage ? 'summary_large_image' : 'summary'}">`,
-    `<script type="application/ld+json">${JSON.stringify(person).replaceAll('<', '\\u003c')}</script>`
+    `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`
   ]
   if (sharingImage) {
     const image = attribute(`${origin}/social/portfolio.png`)
@@ -47,7 +77,10 @@ export function releaseMetadata(html: string, origin: string, sharingImage: bool
   const result = html.replace('<meta name="robots" content="noindex, nofollow" />', meta.join('\n    '))
     .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${attribute(description)}" />`)
     .replace('href="data:,"', `href="${icon}"`)
-  if (!result.includes(meta[0]!) || /noindex/i.test(result) ||
+    .replace('<div id="root"></div>', () => `<div id="root">${textPortfolio()}</div>`)
+  const head = result.match(/<head>([\s\S]*?)<\/head>/)?.[1]
+  if (!head?.includes(meta[0]!) || !head.includes(verification) || !head.includes(`<title>${siteName}</title>`) ||
+      result.match(/google-site-verification/g)?.length !== 1 || /noindex/i.test(result) || !result.includes('<noscript>') ||
       !result.includes(`name="description" content="${attribute(description)}"`) ||
       !result.includes(`rel="icon" href="${icon}"`))
     throw Error('Release metadata does not match the portfolio HTML template')

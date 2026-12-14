@@ -34,7 +34,7 @@ export default defineConfig(({ command, isPreview }) => {
         const close = readFileSync('src/styles/details.css', 'utf8').match(/\/\*!([\s\S]*?)\*\//)?.[1]
         if (!action?.includes('Copyright (c) satyamchaudharydev') || !close?.includes('Copyright (c) brissmyr'))
           throw Error('Missing project interface licence notice')
-        return releaseMetadata(html, origin, hasSharingImage, favicon)
+        return releaseMetadata(html, origin, hasSharingImage, favicon, channels)
           .replace('</head>', `<!--${action}-->\n<!--${close}-->\n<!--${notices}-->\n  </head>`)
       },
       generateBundle(_, bundle) {

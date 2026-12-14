@@ -100,7 +100,12 @@ export function ContactForm() {
         })}
         <button className="send" type="submit" disabled={busy}>{busy ? 'Sending…' : site.contact.send}</button>
         <p role="status" className={feedback?.error ? 'submission-error' : undefined}>{feedback?.text}</p>
-        {actions.submit && <p className="form-disclosure">{site.contact.formDisclosure}</p>}
+        {actions.submit && (
+          <details className="form-privacy">
+            <summary>Privacy</summary>
+            <p>{site.contact.formDisclosure}</p>
+          </details>
+        )}
       </form>
       <Notice kind="formPrototype" ref={notice} />
     </>

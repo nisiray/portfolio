@@ -11,17 +11,19 @@
   .arriving {
     --entry-distance: 12px;
     --entry-opacity: 0;
-    animation: arrive 500ms ease-out backwards;
+    animation: arrive 900ms ease-out backwards;
   }
+  .contact-info > p.arriving { animation-delay: 120ms; }
+  .contact-row > form.arriving { animation-delay: 240ms; }
   @media (min-width: 768px) {
-    .skill-card.arriving:nth-child(even) { animation-delay: 70ms; }
+    .skill-card.arriving:nth-child(even) { animation-delay: 120ms; }
   }
   @media (640px <= width < 1024px) {
-    .project-card.arriving:nth-child(even) { animation-delay: 70ms; }
+    .project-card.arriving:nth-child(even) { animation-delay: 120ms; }
   }
   @media (min-width: 1024px) {
-    .project-card.arriving:nth-child(3n + 2) { animation-delay: 70ms; }
-    .project-card.arriving:nth-child(3n) { animation-delay: 140ms; }
+    .project-card.arriving:nth-child(3n + 2) { animation-delay: 120ms; }
+    .project-card.arriving:nth-child(3n) { animation-delay: 240ms; }
   }
   @media (pointer: coarse) {
     .actions { --entry-distance: 0px; }

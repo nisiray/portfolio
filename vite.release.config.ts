@@ -12,7 +12,7 @@ export default defineConfig(({ command, isPreview }) => {
   const { assets, animations, notices, channels, fontPath } = readReleaseInput()
   const origin = publicOrigin(process.env.PORTFOLIO_ORIGIN)
   const hasSharingImage = assets.has('social/portfolio.png')
-  const hasFavicon = assets.has('favicon.svg')
+  const favicon = assets.get('favicon.svg')
   const cv = 'cv/Nisira-Koswatta-CV.pdf'
   const published = { media: [...assets.keys()].filter(file => file.startsWith('media/')).map(file => '/' + file),
     channels, cv: assets.has(cv) ? '/' + cv : null }
@@ -34,7 +34,7 @@ export default defineConfig(({ command, isPreview }) => {
         const close = readFileSync('src/styles/details.css', 'utf8').match(/\/\*!([\s\S]*?)\*\//)?.[1]
         if (!action?.includes('Copyright (c) satyamchaudharydev') || !close?.includes('Copyright (c) brissmyr'))
           throw Error('Missing project interface licence notice')
-        return releaseMetadata(html, origin, hasSharingImage, hasFavicon)
+        return releaseMetadata(html, origin, hasSharingImage, favicon)
           .replace('</head>', `<!--${action}-->\n<!--${close}-->\n<!--${notices}-->\n  </head>`)
       },
       generateBundle(_, bundle) {

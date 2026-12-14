@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="#176659" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v32h33"/><path d="M11 28v-9m10 9V7m10 21V14" stroke-width="5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 256" width="192" height="256" role="img" aria-label="Power BI logo">
+  <defs>
+    <linearGradient id="tall" x1="0" y1="0" x2="0.9" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffb900"/><stop offset="1" stop-color="#df8500"/></linearGradient>
+    <linearGradient id="middle" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#ffdb48"/><stop offset="1" stop-color="#ffb900"/></linearGradient>
+    <linearGradient id="short" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff08b"/><stop offset="1" stop-color="#ffda45"/></linearGradient>
+  </defs>
+  <path fill="url(#tall)" d="M106 0H192V256H106Z"/>
+  <path fill="#a96000" opacity=".15" d="M55 64H130Q142 64 142 76V256H55Z"/>
+  <path fill="url(#middle)" d="M53 64H126Q139 64 139 77V256H53Z"/>
+  <path fill="url(#short)" d="M0 128H73Q86 128 86 141V256H0Z"/>
+</svg>

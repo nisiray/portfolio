@@ -69,5 +69,6 @@ footer {
 .field [role=alert] { margin-top: 4px; font-size: 14px; }
 .field [role=alert], .contact-row .submission-error { color: var(--error); }
 .contact-row [role=status]:empty { display: none; }
-.form-disclosure { font-size: var(--meta-size); line-height: round(1.4em, 1px); }
+.form-privacy { font-size: 14px; line-height: 1.5; }
+.form-privacy summary { width: fit-content; cursor: pointer; min-height: 24px; }
 .send:disabled { cursor: progress; }

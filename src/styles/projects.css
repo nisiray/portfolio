@@ -62,6 +62,7 @@
   min-height: 32px;
 }
 .technologies .logo { width: auto; height: 21px; }
+.project-card :is([data-mark="power-bi"], [data-mark="excel"]) { width: 21px; }
 .technologies [data-mark="javascript"] { height: 19px; }
 .technologies img[data-mark="scikit-learn"] { width: 52px; height: auto; }
 .technologies [data-mark="mysql"], .technologies [data-mark="quarto"] { height: 24px; }

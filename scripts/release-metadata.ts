@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { site } from '../src/data/site.ts'
 
 const title = 'Nisira Yevin | Portfolio'
@@ -15,7 +16,12 @@ export function publicOrigin(value: string | undefined) {
   return url.origin
 }
 
-export function releaseMetadata(html: string, origin: string, sharingImage: boolean, favicon: boolean) {
+export function faviconPath(bytes: Buffer) {
+  return '/favicon.svg?v=' + createHash('sha256').update(bytes).digest('hex').slice(0, 12)
+}
+
+export function releaseMetadata(html: string, origin: string, sharingImage: boolean, favicon: Buffer | undefined) {
+  const icon = favicon ? faviconPath(favicon) : 'data:,'
   const home = origin + '/'
   const person = { '@context': 'https://schema.org', '@type': 'Person', name: site.hero.name.replace('\n', ' '),
     url: home, affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Moratuwa' },
@@ -40,10 +46,10 @@ export function releaseMetadata(html: string, origin: string, sharingImage: bool
   }
   const result = html.replace('<meta name="robots" content="noindex, nofollow" />', meta.join('\n    '))
     .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${attribute(description)}" />`)
-    .replace('href="data:,"', favicon ? 'href="/favicon.svg"' : 'href="data:,"')
+    .replace('href="data:,"', `href="${icon}"`)
   if (!result.includes(meta[0]!) || /noindex/i.test(result) ||
       !result.includes(`name="description" content="${attribute(description)}"`) ||
-      (favicon && !result.includes('rel="icon" href="/favicon.svg"')))
+      !result.includes(`rel="icon" href="${icon}"`))
     throw Error('Release metadata does not match the portfolio HTML template')
   return result
 }

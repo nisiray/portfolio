@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke="#176659" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="34" height="32" rx="4" fill="#e1f3ee"/><path d="M3 14h34M3 25h34M15 14v22M26 14v22"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="368" height="328" viewBox="0 0 368 328" role="img" aria-labelledby="title">
+  <title id="title">Microsoft Excel</title>
+  <defs><clipPath id="sheet"><rect x="86" y="0" width="282" height="328" rx="19"/></clipPath></defs>
+  <g clip-path="url(#sheet)">
+    <path fill="#105E30" d="M86 0H368V328H86Z"/>
+    <path fill="#21A262" d="M86 0H230V82H86Z"/>
+    <path fill="#30C683" d="M230 0H368V82H230Z"/>
+    <path fill="#0E7941" d="M86 82H230V164H86Z"/>
+    <path fill="#21A665" d="M230 82H368V164H230Z"/>
+    <path fill="#0E7941" d="M230 164H368V246H230Z"/>
+  </g>
+  <rect x="0" y="69" width="187" height="189" rx="19" fill="#0E874A"/>
+  <path fill="#FFFFFF" d="M50 113H73L94 147L114 113H137L106 163L137 214H114L94 179L73 214H50L81 163Z"/>
+</svg>

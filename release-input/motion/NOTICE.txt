@@ -163,7 +163,8 @@ CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
 All trademarks belong to their respective owners. References identify tools used
 or contact destinations. No sponsorship or endorsement is implied.
 
-Spreadsheet, bar chart and database symbols are original generic illustrations.
+Excel, Power BI and MySQL graphics supplied by the portfolio owner for tool identification.
+MySQL SVG source credit: SVG Repo, https://www.svgrepo.com/
 NumPy logomark from https://github.com/numpy/numpy/tree/main/branding/logo
 scikit-learn logo from https://github.com/scikit-learn/scikit-learn/tree/main/doc/logos
 Python and Tableau icon paths from https://github.com/gilbarbara/logos

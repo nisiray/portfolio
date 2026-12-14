@@ -25,8 +25,8 @@ export const site = {
         "logos": [
           "python",
           "r",
-          "mysql",
-          "sql"
+          "sql",
+          "mysql"
         ]
       },
       {

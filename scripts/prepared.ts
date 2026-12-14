@@ -17,6 +17,15 @@ function adapt(file: string, source: string) {
     code = next
   }
   if (file === 'SplitFlapText.jsx') {
+    // Offset each line on the component's own clock and signal its final frame.
+    change('  flipDuration = 0.12,', '  initialDelay = 0, onComplete, charsetFor,\n  flipDuration = 0.12,')
+    change('start: cascadeStep(', 'start: initialDelay + cascadeStep(')
+    change('sequence: buildSequence(target[index], flips, glyphs),',
+      'sequence: buildSequence(target[index], flips, charsetFor?.(target[index]) ?? glyphs),')
+    // Consecutive identical faces look frozen. Reserve the target for the last flip.
+    change('steps.push(sampleChar(charset));',
+      "const choices = charset.replace(target, '').replace(steps.at(-1) ?? '', ''); steps.push(sampleChar(choices || charset));")
+    change('          fromRef.current = null;\n        }', '          fromRef.current = null;\n          onComplete?.();\n        }')
     // Size each tile from its final proportional glyph, even while blank.
     change('key={`${index}-${tiles.length}`}', 'data-glyph={label[index]} data-pending={tile.current === " " || undefined} key={`${index}-${tiles.length}`}')
   }

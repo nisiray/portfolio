@@ -2,6 +2,8 @@ declare module 'prepared/SplitFlapText.jsx' {
   export default function SplitFlapText(props: {
     text: string; padTo: number; tileStyle: 'minimal'; loop: false; depth: number; gap: number
     tileRadius: number; textColor: string; flipsPerChar: number; flipDuration: number; stagger: number
+    order: 'left'; initialDelay: number; charsetFor: (letter: string) => string
+    onComplete?: (() => void) | undefined
   }): React.ReactElement
 }
 declare module 'prepared/TextType.jsx' {

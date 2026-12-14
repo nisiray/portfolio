@@ -34,6 +34,16 @@ export function useHeroMotion() {
   return enabled
 }
 
+// Match the intermediate glyphs to the fixed Inter advances, especially the two i's.
+function nameCharset(letter: string) {
+  if (letter === 'i') return 'ilItr'
+  if (letter === 'r' || letter === 't') return 'filrIt'
+  if (letter === 'w' || letter === letter.toUpperCase()) return 'ABCDEFGHJKLMNOPQRSTUVXYZ'
+  return 'abcdefhknosuvxz'
+}
+
+const nameLines = site.hero.name.split('\n')
+
 function Name() {
   const [done, finish] = useState(false)
   const lines = useRef<HTMLDivElement>(null)
@@ -57,14 +67,13 @@ function Name() {
     measure()
     void document.fonts.ready.then(measure)
   }, [])
-  useEffect(() => {
-    const timer = setTimeout(() => finish(true), 540)
-    return () => clearTimeout(timer)
-  }, [])
+  // 280ms line offset + seven 160ms intervals + ten 260ms flips = 4s.
   return done ? null : <div ref={lines} className="flap-lines" aria-hidden="true">
-    {site.hero.name.split('\n').map(line => <Flap key={line} text={line}
+    {nameLines.map((line, index) => <Flap key={line} text={line}
       tileStyle="minimal" padTo={0} depth={0} gap={0} tileRadius={0} textColor="var(--ink)"
-      loop={false} flipsPerChar={0} flipDuration={0.24} stagger={0.032} />)}
+      loop={false} order="left" initialDelay={index * 280} charsetFor={nameCharset}
+      flipsPerChar={9} flipDuration={0.26} stagger={0.16}
+      onComplete={index === nameLines.length - 1 ? () => finish(true) : undefined} />)}
   </div>
 }
 

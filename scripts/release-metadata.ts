@@ -5,7 +5,8 @@ import { site } from '../src/data/site.ts'
 
 const verification = '<meta name="google-site-verification" content="NA_KC4lS56K9XUk23ldNO8gV643vwX8tN0ZSJhW5b-c" />'
 const fullName = 'Nisira Yevin Koswatta'
-const siteName = 'Nisira Yevin'
+const pageTitle = 'Nisira Yevin'
+const siteName = 'Nisira | Portfolio'
 const title = 'Nisira Yevin | Portfolio'
 const description = 'Portfolio of Nisira Yevin Koswatta, a Business Science undergraduate at the University of Moratuwa. Explore projects in business analytics and quantitative finance.'
 
@@ -45,12 +46,12 @@ export function releaseMetadata(html: string, origin: string, sharingImage: bool
   const icon = favicon ? faviconPath(favicon) : 'data:,'
   const home = origin + '/'
   const displayName = site.hero.name.replace('\n', ' ')
-  const person = { '@type': 'Person', '@id': home + '#person', name: fullName, alternateName: [displayName, siteName],
+  const person = { '@type': 'Person', '@id': home + '#person', name: fullName, alternateName: [displayName, pageTitle],
     url: home, image: origin + portrait.src, sameAs: [channels.linkedin, channels.github].filter(Boolean),
     affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Moratuwa' },
     knowsAbout: ['Business Analytics', 'Quantitative Finance'] }
   const website = { '@type': 'WebSite', '@id': home + '#website', name: siteName, url: home,
-    publisher: { '@id': person['@id'] } }
+    alternateName: 'NY Portfolio', publisher: { '@id': person['@id'] } }
   const profile = { '@type': 'ProfilePage', '@id': home + '#profile', name: displayName + ' Portfolio',
     url: home, description, isPartOf: { '@id': website['@id'] }, mainEntity: { '@id': person['@id'] } }
   const schema = { '@context': 'https://schema.org', '@graph': [person, website, profile] }
@@ -60,6 +61,7 @@ export function releaseMetadata(html: string, origin: string, sharingImage: bool
     `<meta name="author" content="${fullName}">`,
     '<link rel="license" title="Third-party notices" type="text/plain" href="/credits.txt">',
     '<meta property="og:type" content="website">',
+    `<meta property="og:site_name" content="${attribute(siteName)}">`,
     `<meta property="og:url" content="${attribute(home)}">`,
     `<meta property="og:title" content="${attribute(title)}">`,
     `<meta property="og:description" content="${attribute(description)}">`,
@@ -79,7 +81,7 @@ export function releaseMetadata(html: string, origin: string, sharingImage: bool
     .replace('href="data:,"', `href="${icon}"`)
     .replace('<div id="root"></div>', () => `<div id="root">${textPortfolio()}</div>`)
   const head = result.match(/<head>([\s\S]*?)<\/head>/)?.[1]
-  if (!head?.includes(meta[0]!) || !head.includes(verification) || !head.includes(`<title>${siteName}</title>`) ||
+  if (!head?.includes(meta[0]!) || !head.includes(verification) || !head.includes(`<title>${pageTitle}</title>`) ||
       result.match(/google-site-verification/g)?.length !== 1 || /noindex/i.test(result) || !result.includes('<noscript>') ||
       !result.includes(`name="description" content="${attribute(description)}"`) ||
       !result.includes(`rel="icon" href="${icon}"`))

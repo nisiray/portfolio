@@ -67,12 +67,12 @@ function Name() {
     measure()
     void document.fonts.ready.then(measure)
   }, [])
-  // 280ms line offset + seven 160ms intervals + ten 260ms flips = 4s.
+  // Allow the first paint 160ms, then 250ms between lines + 7 × 70ms + 8 × 200ms = 2.5s.
   return done ? null : <div ref={lines} className="flap-lines" aria-hidden="true">
     {nameLines.map((line, index) => <Flap key={line} text={line}
       tileStyle="minimal" padTo={0} depth={0} gap={0} tileRadius={0} textColor="var(--ink)"
-      loop={false} order="left" initialDelay={index * 280} charsetFor={nameCharset}
-      flipsPerChar={9} flipDuration={0.26} stagger={0.16}
+      loop={false} order="left" initialDelay={160 + index * 250} charsetFor={nameCharset}
+      flipsPerChar={7} flipDuration={0.2} stagger={0.07}
       onComplete={index === nameLines.length - 1 ? () => finish(true) : undefined} />)}
   </div>
 }

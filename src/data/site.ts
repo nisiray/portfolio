@@ -87,8 +87,7 @@ export const site = {
     "person": "Your Name",
     "email": "Your Email",
     "message": "Your Message",
-    "send": "Send Message",
-    "formDisclosure": "Formspree delivers your message and contact details to me."
+    "send": "Send Message"
   },
   "copyright": "© 2026 Nisira Koswatta | All rights reserved",
   "notices": {

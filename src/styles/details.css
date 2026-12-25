@@ -224,19 +224,21 @@ SOFTWARE.
   font-size: 13px;
   font-weight: var(--semibold);
 }
-.dashboard-access {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  font-size: var(--case-category-size);
-}
+.dashboard-access { display: flex; gap: 8px; }
 .dashboard-download {
   background: var(--accent);
-  padding: 8px 16px;
+  padding-inline: 14px;
   width: auto;
-  max-width: 100%;
-  text-align: center;
+}
+@media (width < 1024px) {
+  .dashboard-download svg { display: none; }
+}
+@media (width < 520px) {
+  .identity:has(.dashboard-access) { grid-template-columns: 1fr auto; align-items: center; }
+  .case-title:has(.dashboard-access) { display: contents; }
+  .case-title:has(.dashboard-access) h3,
+  .identity:has(.dashboard-access) > p { grid-column: 1 / -1; }
+  .dashboard-access { grid-area: 3 / 2; }
 }
 .case-reference { text-decoration: underline; text-underline-offset: 2px; }
 .repository span { display: none; }
@@ -321,7 +323,7 @@ SOFTWARE.
     display: block;
   }
   .rail button > span { display: block; width: 100%; height: 100%; }
-  .repository { min-height: 42px; }
+  .repository, .dashboard-download { min-height: 42px; }
   .repository span { display: inline; }
   .repository img { width: 18px; height: 18px; }
   .identity { gap: 10px; }

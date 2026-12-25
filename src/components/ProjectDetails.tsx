@@ -68,15 +68,22 @@ export default function ProjectDetails({ id, onClose }: { id: ProjectId; onClose
         <div className="identity">
           <div className="case-title">
             <h3 id="case-name">{project.title}</h3>
-            <RepositoryAction url={project.repository} name={project.dashboardFolder ? 'View on GitHub' : 'View GitHub'} />
+            {project.dashboardFolder ? (
+              <div className="dashboard-access">
+                <RepositoryAction url={project.repository} name="View on GitHub" />
+                <a className="dashboard-download" href={project.dashboardFolder}
+                  target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+                  </svg>
+                  Download
+                </a>
+              </div>
+            ) : <RepositoryAction url={project.repository} />}
           </div>
           <p>{project.overlayCategory}</p>
           <Technologies id={id} details />
-          {project.dashboardFolder && <div className="dashboard-access">
-            <a className="dashboard-download" href={project.dashboardFolder} target="_blank"
-              rel="noopener noreferrer" aria-describedby="dashboard-location">Download Power BI Dashboard</a>
-            <span id="dashboard-location">Opens the Google Drive folder containing the PBIX file.</span>
-          </div>}
         </div>
         <section className="about">
           <h4>About the Project</h4>

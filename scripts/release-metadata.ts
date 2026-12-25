@@ -30,7 +30,7 @@ export function faviconPath(bytes: Buffer) {
 function textPortfolio() {
   const entries = projectOrder.map(id => {
     const { title, summary, repository } = projects[id]
-    const label = repository ? `<a href="${attribute(repository)}">${attribute(title)}</a>` : attribute(title)
+    const label = repository ? `<a href="${attribute(repository)}" target="_blank" rel="noopener noreferrer">${attribute(title)}</a>` : attribute(title)
     return `<li><h3>${label}</h3><p>${attribute(summary)}</p></li>`
   })
   return `<noscript><main class="container">

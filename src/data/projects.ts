@@ -21,10 +21,121 @@ export interface Project {
   description: string[]
   highlights: string[]
   repository: `https://github.com/${string}` | null
+  dashboardFolder?: `https://drive.google.com/drive/folders/${string}`
+  disclaimer?: string
+  references?: { phrase: string; url: `https://${string}` }[]
   gallery: Slide[]
 }
 
 export const projects = {
+  "cse-dividend-analyzer": {
+    "category": "Dashboard project |  Dividend analysis",
+    "title": "CSE Dividend Analyzer",
+    "summary": "Of the 302 stocks I tracked on the Colombo Stock Exchange, 84 paid cash dividends every year from FY2021 to FY2025. Compare payouts and simulate past investments.",
+    "technologies": "Power BI | Python",
+    "action": "View project",
+    "overlayCategory": "Dashboard project | Dividend analysis",
+    "logos": [
+      "power-bi",
+      "python"
+    ],
+    "chips": [],
+    "description": [
+      "If a company declared a dividend of Rs. 4.50 per share, how much would land in my bank account? For Commercial Bank of Ceylon’s voting shares in FY2022, the answer was Rs. 0. The bank paid the entire dividend in new shares. It declared dividends in all five years but paid cash in four, giving it 80% cash consistency.",
+      "I used Python to scrape five years of share prices and 1,126 dividend records, then prepared the data in Power Query. I manually checked cases where companies paid several dividends in a year or their shares didn’t trade at year-end.",
+      "I adjusted historical prices and dividends per share for splits, consolidations and bonus issues so I could compare payouts across years. I counted voting and non-voting shares separately and grouped dividends by the financial year they covered, even when payment came later.",
+      "Across four pages, you can compare sectors, screen for consistent payers, inspect individual dividends, compare yields with industry averages and simulate a past investment in rupees. I used DAX to change the growth calculation and chart title as you switch between one year and several years. AI helped me with Python code, DAX and troubleshooting.",
+      "The simulator counts dividends you became entitled to during the selected dates. It adds shares received as scrip dividends when calculating future payouts. I flagged rights issues for individual review because the extra shares cost money. The simulation assumes you decline those offers."
+    ],
+    "highlights": [
+      "Of the 96 stocks that declared dividends every year, 12 skipped cash at least once. The other 84 paid cash in all five years.",
+      "Cash dividend payers rose from 145 in FY2024 to 165 in FY2025, the highest count in the five years I studied.",
+      "Consumer staples led the list of consistent cash payers, accounting for 26 of the 84 stocks.",
+      "Of 1,126 dividend payments, 47 were entirely in shares and another 40 combined cash and shares.",
+      "Ceylon Tobacco Company declared 24 cash dividends in five years, more than any other stock I tracked.",
+      "John Keells Holdings paid Rs. 150 on 100 shares at Rs. 1.50 each in FY2024. After its 10-for-1 split, 1,000 shares at Rs. 0.15 each still earned Rs. 150 in FY2025.",
+      "In the simulator, Rs. 100,000 invested in Commercial Bank on 31 December 2021 grew to Rs. 308,541 by 31 December 2025. Scrip dividends took the holding from 1,261 to 1,425 voting shares. Cash dividends contributed Rs. 22,470, with almost all the remaining value in shares."
+    ],
+    "repository": "https://github.com/nisiray/CSE-Dividend-Analytics",
+    "dashboardFolder": "https://drive.google.com/drive/folders/1tr_d0SWbHl4ra7dZNCUvASn_oQBlm0b8?usp=sharing",
+    "disclaimer": "I compiled this historical dataset and manually checked selected records. It hasn’t been independently audited. Missing records, older share prices and provisional adjustments may affect the results. The simulator excludes taxes and trading fees and assumes cash dividends are kept as cash. This is a personal learning project. It doesn’t provide live prices, predict future dividends or offer investment advice.",
+    "references": [
+      {
+        "phrase": "entire dividend in new shares",
+        "url": "https://www.combank.lk/financials/annual-report/18/2023#page=318"
+      },
+      {
+        "phrase": "10-for-1 split",
+        "url": "https://www.keells.com/resource/reports/annual-reports/John_Keells_Holdings_PLC_AR_2024_25_CSE.pdf#page=348"
+      }
+    ],
+    "gallery": [
+      {
+        "position": 1,
+        "label": "Cover",
+        "alt": "CSE Dividend Analyzer cover with a waterfront skyline, rupee coins and a rising chart.",
+        "width": 1670,
+        "height": 941,
+        "media": "cover"
+      },
+      {
+        "position": 2,
+        "label": "Overview",
+        "alt": "Dividend participation by year and sector, with 84 consistent cash payers among 302 securities.",
+        "width": 1222,
+        "height": 690,
+        "media": "detail"
+      },
+      {
+        "position": 3,
+        "label": "Opportunities",
+        "alt": "Cash yield and dividend growth rankings above the dividend stock screener.",
+        "width": 1212,
+        "height": 687,
+        "media": "detail"
+      },
+      {
+        "position": 4,
+        "label": "Stock Analysis – Commercial Bank",
+        "alt": "Commercial Bank’s cash and scrip dividends by event and its yield compared with the banking industry.",
+        "width": 1212,
+        "height": 691,
+        "media": "detail"
+      },
+      {
+        "position": 5,
+        "label": "Stock Analysis – ACL Cables",
+        "alt": "ACL Cables’ dividends per share and yield compared with the capital goods industry.",
+        "width": 1212,
+        "height": 690,
+        "media": "detail"
+      },
+      {
+        "position": 6,
+        "label": "Investment Simulator – Commercial Bank",
+        "alt": "A Rs. 100,000 Commercial Bank investment from 2021 to 2025, showing cash and scrip dividends.",
+        "width": 1222,
+        "height": 695,
+        "media": "detail"
+      },
+      {
+        "position": 7,
+        "label": "Investment Simulator – Ceylon Tobacco Company",
+        "alt": "Simulated investment in Ceylon Tobacco Company with annual cash dividends from 2023 to 2025.",
+        "width": 1211,
+        "height": 687,
+        "media": "detail"
+      },
+      {
+        "position": 8,
+        "label": "Investment Simulator – First Capital Treasuries",
+        "alt": "First Capital Treasuries investment value and cash dividend breakdown for a 2022 to 2025 simulation.",
+        "width": 1216,
+        "height": 682,
+        "media": "detail"
+      }
+    ]
+  },
   "ticket-master": {
     "category": "Independent project |  Web application",
     "title": "Ticket Master",
@@ -694,6 +805,7 @@ export const projects = {
 
 export type ProjectId = keyof typeof projects
 export const projectOrder: ProjectId[] = [
+  "cse-dividend-analyzer",
   "ticket-master",
   "career-salary",
   "smartphone-ratings",

@@ -7,7 +7,7 @@ const releasedMedia = new Set(publication?.media)
 export const portrait = { src: '/media/profile/portrait.png', width: 1254, height: 1254 }
 export const mark = (id: Mark) => `/media/marks/${id === 'gmail' ? 'gmail-google' : id}.svg`
 
-export const coverArtwork = (id: ProjectId) => `/media/projects/${id}/cover.svg`
+export const coverArtwork = (id: ProjectId) => `/media/projects/${id}/cover.${id === 'cse-dividend-analyzer' ? 'webp' : 'svg'}`
 
 // Resolve only on demand. Filter unavailable entries before calculating the counter.
 export function slideSources(id: ProjectId, slide: Slide) {

@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
+import { useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
 import { projects, type ProjectId } from '../data/projects'
 import { coverArtwork, slideSources } from '../data/media'
 
@@ -45,7 +45,8 @@ export function ProjectGallery({ id }: { id: ProjectId }) {
     event.preventDefault()
     move(event.key === 'ArrowRight' ? 1 : -1)
   })
-  useEffect(() => {
+  // Register before the first paint so an immediate arrow key works with reduced motion.
+  useLayoutEffect(() => {
     const dialog = rail.current?.closest('dialog')
     dialog?.addEventListener('keydown', navigate)
     return () => dialog?.removeEventListener('keydown', navigate)

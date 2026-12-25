@@ -209,7 +209,7 @@ SOFTWARE.
   line-height: var(--leading-title);
   min-width: 0;
 }
-.repository {
+.repository, .dashboard-download {
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -224,6 +224,21 @@ SOFTWARE.
   font-size: 13px;
   font-weight: var(--semibold);
 }
+.dashboard-access {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: var(--case-category-size);
+}
+.dashboard-download {
+  background: var(--accent);
+  padding: 8px 16px;
+  width: auto;
+  max-width: 100%;
+  text-align: center;
+}
+.case-reference { text-decoration: underline; text-underline-offset: 2px; }
 .repository span { display: none; }
 .repository img { width: 20px; height: 20px; }
 .identity > p { font-size: var(--case-category-size); font-weight: var(--medium); }
@@ -247,7 +262,7 @@ SOFTWARE.
   padding-bottom: 10px;
   border-bottom: 1px solid var(--case-line);
 }
-.about p {
+.about p, .case-disclaimer p {
   margin-top: 10px;
   white-space: pre-line;
   font-size: var(--case-copy-size);

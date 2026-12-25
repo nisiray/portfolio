@@ -1,5 +1,5 @@
 {
-  "approval": "Step 12 owner approvals plus corrected CV, NY favicon and three replacement technology icons confirmed by owner, 14 December 2026.",
+  "approval": "Step 12 owner approvals plus corrected CV, NY favicon and three replacement technology icons confirmed by owner, 14 December 2026. Owner approved the CSE Dividend Analyzer cover and seven screenshots on 26 December 2026.",
   "files": {
     "favicon.svg": "b1dd8f4b7271b1cc3cf9d0d67514835e9b0e7215d899369daccdc1448c706f4b",
     "fonts/inter-693b77d4.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
@@ -170,7 +170,29 @@
     "media/projects/digital-development/cover.svg": "ef4c741966a8f9ed8f08a4f780786617337ef1518a6f4ab8020202730b662b8c",
     "media/projects/asiri-financial-analysis/cover.svg": "295255bfaeb626ff857b08af13e58c66bfa5240b763e7ae024f56d873cf6a876",
     "media/projects/fitlife-gym/cover.svg": "feb8bff0040eb504d083f900a5aec24d7d03bfd5929dc68bbdd8b36d8b16b999",
-    "cv/Nisira-Koswatta-CV.pdf": "29222067aae53ee3b2b14e5eb4413a1ffe805f8348f5bb628038df135f938d3a"
+    "cv/Nisira-Koswatta-CV.pdf": "29222067aae53ee3b2b14e5eb4413a1ffe805f8348f5bb628038df135f938d3a",
+    "media/projects/cse-dividend-analyzer/cover.webp": "b4c59147a234e3edc2505196fc121bc229be4b0e089000641fb3cd7f10fb54ae",
+    "media/projects/cse-dividend-analyzer/gallery/02.webp": "ea9585ddb9348b0697b8dd31a879935e942b6f872ee7612739592c3d3698de06",
+    "media/projects/cse-dividend-analyzer/thumbs/02-1x.webp": "20dc31bafd4ddc4c061b4abcbf06b261b7ecabd5b436c88d33de4aff5bf2811c",
+    "media/projects/cse-dividend-analyzer/thumbs/02-2x.webp": "1614f8ff94606110ded252e5c5a0e82673a50fefeb4e4394608550ffd9de523a",
+    "media/projects/cse-dividend-analyzer/gallery/03.webp": "5a84d2c616ff6323e8f90b39786aaab16c382fa727ab49378bd6fa69f8a600f1",
+    "media/projects/cse-dividend-analyzer/thumbs/03-1x.webp": "c70df62148773539cde04e7ad449f9c615fb8ef030cc107d4c4861016ce520bb",
+    "media/projects/cse-dividend-analyzer/thumbs/03-2x.webp": "28c1048e23a09b474ef8abddb47d8db536390cc941702470b4070462f7337473",
+    "media/projects/cse-dividend-analyzer/gallery/04.webp": "9464b947b99eaa8370092ba72667dc29a5ae7cf90796449a6dec04c1cd0e225f",
+    "media/projects/cse-dividend-analyzer/thumbs/04-1x.webp": "2652f43bf3d88deceab395450c6593c1afa57f6e6d565b3db490740341e528ab",
+    "media/projects/cse-dividend-analyzer/thumbs/04-2x.webp": "37a40f082bddcc8b78e31ce0416a5f530717e69e40bbdc2a9afb98616d5a4282",
+    "media/projects/cse-dividend-analyzer/gallery/05.webp": "5375623f4a6abc649b64127e1e8c32a441a1a9b9b4b5d71146fa7bf98f1e2bb9",
+    "media/projects/cse-dividend-analyzer/thumbs/05-1x.webp": "1cc616f367b0336c331f9a2f45b72b7017aabb4eabcfb23deec2559d16d448dc",
+    "media/projects/cse-dividend-analyzer/thumbs/05-2x.webp": "80c39d8cefb4acd9d29de8bc0d5c9e19f7dfc4ef5485669d0606b75d940d351e",
+    "media/projects/cse-dividend-analyzer/gallery/06.webp": "747d544d4dfbee07ff4dfe184ebbd31832f681f043ed9bb6e295c632d7ea856e",
+    "media/projects/cse-dividend-analyzer/thumbs/06-1x.webp": "cc9d981c5fb9e60ea56cb964bb4691a3b64c49072f9a5cc5e69aa20246632c70",
+    "media/projects/cse-dividend-analyzer/thumbs/06-2x.webp": "ac429fb9cfd1e810c1f20373e4d96763c5637100fbb0b23626d3bac1a6d169ef",
+    "media/projects/cse-dividend-analyzer/gallery/07.webp": "10b0e9ee1643bed876e746930a8d938cdff967addde2ec2316a580b6f65c7cad",
+    "media/projects/cse-dividend-analyzer/thumbs/07-1x.webp": "d4a237678e9964c5562426667faabbb27180bedace90e984ef9b2f0c1a7ee7b8",
+    "media/projects/cse-dividend-analyzer/thumbs/07-2x.webp": "effc5de8572a3bca4174fc359aee68f5d8daa8a7c7d9ac7c6fed3f220fffa8b8",
+    "media/projects/cse-dividend-analyzer/gallery/08.webp": "40aed7cf7a2a9b5a786ce978db83206211321491eb1761dc30423285281e152c",
+    "media/projects/cse-dividend-analyzer/thumbs/08-1x.webp": "d02377150fe6ca92e8f995c24cc72a89a183884dc381c8d7a7b809121b9045a1",
+    "media/projects/cse-dividend-analyzer/thumbs/08-2x.webp": "6db24161d28ccd39647f86cf59988263f4cf403e14f3b8095fe427b4f4fe1e1e"
   },
   "channels": {
     "linkedin": "https://www.linkedin.com/in/nisira-koswatta-663564229/",
